@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Logs de Auditoria</h1>
+</div>
+
+<div class="container">
+    <div>
+        <a href="{{ url_for('index') }}" class="btn btn--secondary">← Voltar ao Início</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table-logs">
+            <thead>
+                <tr>
+                    <th width="15%">Data/Hora</th>
+                    <th width="15%">Ação</th>
+                    <th width="15%">Tabela</th>
+                    <th>Detalhes da Operação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>
+                        {{ log.Data_hora.strftime('%d/%m/%Y') }}
+                        <small>{{ log.Data_hora.strftime('%H:%M:%S') }}</small>
+                    </td>
+                    
+                    <td>
+                        {% if log.Acao == 'INSERT' %}
+                            <span class="badge badge-insert">Inserção</span>
+                        {% elif log.Acao == 'UPDATE' %}
+                            <span class="badge badge-update">Edição</span>
+                        {% elif log.Acao == 'DELETE' %}
+                            <span class="badge badge-delete">Exclusão</span>
+                        {% else %}
+                            <span class="badge">{{ log.Acao }}</span>
+                        {% endif %}
+                    </td>
+                    
+                    <td>
+                        <span class="badge-table">{{ log.Tabela_afetada }}</span>
+                    </td>
+                    
+                    <td>{{ log.Detalhes }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">
+                        Nenhum registro de auditoria encontrado.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
