@@ -221,37 +221,65 @@ tr:hover {
     background-color: #f5f5f5;
 }
 
+
 .actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
 }
+
 .actions form {
-    display: inline-block;
+    display: flex;
     margin: 0;
 }
-.actions a, .actions button {
+
+.actions a, 
+.actions button {
     border: none;
-    padding: 8px 12px;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 6px;
     text-decoration: none;
-    border-radius: 4px;
-    display: inline-block;
+    
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    color: var(--cor-navbar); 
+    
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    
     cursor: pointer;
-    font-size: 0.9rem;
-    font-weight: 500;
-    transition: opacity 0.2s ease;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
-.actions a:hover, .actions button:hover {
-    opacity: 0.8;
-}
+
 .actions a { 
-    background-color: var(--cor-amarelo-crud);
-    color: var(--cor-texto);
+    background-color: var(--cor-secundaria); 
+    border: 1px solid var(--cor-secundaria);
 }
+
+
 .actions button { 
-    background-color: var(--cor-vermelho-crud);
-    color: var(--cor-texto);
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-primaria);
 }
+
+
+.actions a:hover, 
+.actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    opacity: 1;
+}
+
+
 
 .btn-add {
     background-color: var(--cor-verde-crud);
